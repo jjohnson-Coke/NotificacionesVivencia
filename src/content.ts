@@ -21,7 +21,7 @@ export const marca = {
 export const portada = {
   nav: 'Portada',
   etiqueta: 'SESIÓN DE ALINEACIÓN · VIVENCIA',
-  titulo: 'Radiografía de correos',
+  titulo: 'Estrategia de notificaciones',
   subtitulo: 'De lo que hoy recibe el aprendedor a lo que va a vivir: qué cambia para Vivencia.',
   pie: 'Journeys y Experiencia · VPAF · Noviembre 2026',
   notas:
