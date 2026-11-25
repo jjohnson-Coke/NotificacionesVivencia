@@ -20,7 +20,7 @@ El proyecto está configurado como **Cloudflare Worker con assets estáticos** (
    - Build command: `npm run build`
    - Deploy command: `npx wrangler deploy`
    - Rama de producción: `main`
-3. Guardar y desplegar. Queda en `https://notificaciones-vivencia.<tu-subdominio>.workers.dev`.
+3. Guardar y desplegar. Queda en `https://notificacionesvivencia.<tu-subdominio>.workers.dev`.
 
 ### Opción B · Desde tu computadora
 ```bash
