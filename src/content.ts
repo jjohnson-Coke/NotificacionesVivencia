@@ -141,7 +141,15 @@ export interface Momento {
   nuevo?: boolean;
   /** Decisión de la slide 3 de la que proviene (sirve para validar la consistencia). */
   decision: DecisionId;
-  /** Por dónde se envía: canales principales (chips) y canal de apoyo (texto gris). */
+  /**
+   * Importancia del aviso. Criterio de canales:
+   *  alta  → 2 canales (WhatsApp para que lo vea + correo o Cypher para que quede registro);
+   *          lo sensible (no acredita) va solo por correo, que es privado y formal.
+   *  media → un canal directo (WhatsApp para recordatorios cortos; correo + Cypher para trámites).
+   *  baja  → un solo canal, sin saturar (Cypher para lo académico de rutina).
+   */
+  importancia: 'alta' | 'media' | 'baja';
+  /** Por dónde se envía: canales principales (píldora) y canal de apoyo (texto gris). */
   canales: Canales;
 }
 
@@ -170,12 +178,14 @@ export const lineaDelTiempo = {
       conteo: '2',
       grupo: 'propuesta',
       momentos: [
-        { nombre: 'Kit de bienvenida', disparador: '7 días antes del inicio', tipo: 'P', decision: 'fusionar', canales: { principal: ['Correo', 'Invitación'], apoyo: { canal: 'WhatsApp' } } },
+        { nombre: 'Kit de bienvenida', disparador: '7 días antes del inicio', tipo: 'P', decision: 'fusionar', importancia: 'alta',
+          canales: { principal: ['Correo', 'WhatsApp'] } },
         {
           nombre: 'Recordatorio con acceso directo',
           disparador: '48 h antes del inicio',
           tipo: 'P',
           decision: 'redisenar',
+          importancia: 'media',
           canales: { principal: ['WhatsApp'], apoyo: { canal: 'Correo', nota: 'solo si no tiene WhatsApp' } },
         },
       ],
@@ -190,14 +200,17 @@ export const lineaDelTiempo = {
           disparador: 'al registrar calificaciones del módulo 1',
           tipo: 'P',
           decision: 'automatizar',
-          canales: { principal: ['Correo', 'Cypher'], apoyo: { canal: 'WhatsApp', nota: 'opt-in' } },
+          importancia: 'alta',
+          canales: { principal: ['Cypher', 'WhatsApp'] },
         },
-        { nombre: 'Encuesta de módulo', disparador: 'al cerrar cada módulo', tipo: 'P', decision: 'mantener', canales: { principal: ['Correo'] } },
+        { nombre: 'Encuesta de módulo', disparador: 'al cerrar cada módulo', tipo: 'P', decision: 'mantener', importancia: 'baja',
+          canales: { principal: ['Cypher'] } },
         {
           nombre: 'Recordatorio de encuesta',
           disparador: '6 h antes del cierre, solo a quien falta',
           tipo: 'E',
           decision: 'automatizar',
+          importancia: 'media',
           canales: { principal: ['WhatsApp'], apoyo: { canal: 'Correo', nota: 'solo si no tiene WhatsApp' } },
         },
         {
@@ -205,14 +218,16 @@ export const lineaDelTiempo = {
           disparador: '1.ª inasistencia o entrega pendiente',
           tipo: 'E',
           decision: 'redisenar',
-          canales: { principal: ['Correo', 'Cypher'], apoyo: { canal: 'WhatsApp', nota: 'opt-in' } },
+          importancia: 'alta',
+          canales: { principal: ['WhatsApp', 'Correo'] },
         },
         {
           nombre: 'Un solo correo de reposición',
           disparador: 'al confirmar alta en reposición',
           tipo: 'E',
           decision: 'fusionar',
-          canales: { principal: ['Correo', 'Invitación'], apoyo: { canal: 'WhatsApp' } },
+          importancia: 'media',
+          canales: { principal: ['Correo', 'Cypher'] },
         },
       ],
     },
@@ -226,9 +241,11 @@ export const lineaDelTiempo = {
           disparador: 'al terminar la última sesión',
           tipo: 'P',
           decision: 'fusionar',
-          canales: { principal: ['Correo', 'Invitación'], apoyo: { canal: 'WhatsApp' } },
+          importancia: 'alta',
+          canales: { principal: ['Correo', 'WhatsApp'] },
         },
-        { nombre: 'Estatus final y opciones', disparador: 'si no acredita', tipo: 'E', decision: 'mantener', canales: { principal: ['Correo'] } },
+        { nombre: 'Estatus final y opciones', disparador: 'si no acredita', tipo: 'E', decision: 'mantener', importancia: 'alta',
+          canales: { principal: ['Correo'] } },
       ],
     },
     {
@@ -241,7 +258,8 @@ export const lineaDelTiempo = {
           tipo: 'P',
           nuevo: true,
           decision: 'crear',
-          canales: { principal: ['Correo', 'Comunidad'], apoyo: { canal: 'WhatsApp', nota: 'opt-in' } },
+          importancia: 'media',
+          canales: { principal: ['Comunidad'], apoyo: { canal: 'WhatsApp', nota: 'opt-in' } },
         },
         {
           nombre: 'Tu siguiente paso',
@@ -249,6 +267,7 @@ export const lineaDelTiempo = {
           tipo: 'P',
           nuevo: true,
           decision: 'crear',
+          importancia: 'baja',
           canales: { principal: ['Correo'] },
         },
       ],
@@ -264,7 +283,7 @@ export const lineaDelTiempo = {
   },
   etiquetaNuevo: 'Nuevo',
   notas:
-    '≈3 min. Recorre de izquierda a derecha: antes de iniciar, durante el programa, cierre y continuidad. Línea sólida: lo reciben todos; línea punteada: solo si ocurre. Los 2 de continuidad son nuevos.',
+    '≈3 min. Recorre de izquierda a derecha: antes de iniciar, durante el programa, cierre y continuidad. Línea sólida: lo reciben todos; línea punteada: solo si ocurre. Los 2 de continuidad son nuevos. Canales según importancia: lo crítico va por 2 canales (WhatsApp para que lo vea y correo o Cypher para que quede registro), los recordatorios cortos por WhatsApp, lo académico de rutina solo en Cypher y lo sensible (si no acredita) solo por correo.',
 };
 
 /* ───────────────────────── Slide 5 · Journey ───────────────────────── */

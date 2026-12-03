@@ -87,4 +87,16 @@ describe('Canales (slide 4)', () => {
   it('cada momento dice por dónde se envía', () => {
     for (const m of momentos) expect(m.canales.principal.length).toBeGreaterThan(0);
   });
+
+  it('solo canales que existen (sin «Invitación»)', () => {
+    const validos = ['Correo', 'WhatsApp', 'Cypher', 'Comunidad'];
+    for (const m of momentos) {
+      for (const c of m.canales.principal) expect(validos).toContain(c);
+      if (m.canales.apoyo) expect(validos).toContain(m.canales.apoyo.canal);
+    }
+  });
+
+  it('lo de importancia baja va por un solo canal', () => {
+    for (const m of momentos.filter((x) => x.importancia === 'baja')) expect(m.canales.principal.length).toBe(1);
+  });
 });
