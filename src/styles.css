@@ -109,8 +109,14 @@ button { font-family: inherit; }
 .notes h2 span:last-child { color: var(--navy-texto-suave); font-weight: 500; letter-spacing: 0.02em; text-transform: none; }
 .notes p { margin-top: 10px; font-size: 18px; line-height: 1.55; }
 
-.chip-canal {
-  display: inline-flex; align-items: center; font-size: 18px; font-weight: 700; line-height: 1;
-  color: var(--navy); background: #fff; border: 1.5px solid #b9c6d8; border-radius: 7px; padding: 4px 9px;
-  white-space: nowrap;
+.pill-canal {
+  display: inline-flex; align-items: stretch; overflow: hidden; white-space: nowrap;
+  font-size: 18px; font-weight: 700; line-height: 1; color: var(--navy);
+  background: #fff; border: 2px solid var(--navy); border-radius: 999px;
 }
+.pill-canal > span { padding: 5px 0; }
+.pill-canal > span:first-child { padding-left: 12px; }
+.pill-canal > span:last-child { padding-right: 12px; }
+.pill-canal > .seg-portal { background: var(--menta-bg); }
+.pill-canal > .seg-portal:not(:first-child) { padding-left: 5px; margin-left: -1px; }
+.pill-canal.solo-portal { border-color: var(--turquesa); background: var(--menta-bg); }

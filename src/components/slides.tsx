@@ -306,11 +306,7 @@ function MomentRow({ m, delay }: { m: Momento; delay: number }) {
         </div>
         <div style={{ fontSize: 19, color: 'var(--gris)', lineHeight: 1.35, marginTop: 3 }}>{fmt(m.disparador)}</div>
         <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 8px', marginTop: 6 }}>
-          {m.canales.principal.map((c) => (
-            <span key={c} className="chip-canal">
-              {c}
-            </span>
-          ))}
+          <CanalPill canales={m.canales.principal} />
           {m.canales.apoyo && (
             <span style={{ fontSize: 18, color: 'var(--gris)' }}>
               + {m.canales.apoyo.canal}
@@ -372,13 +368,29 @@ export function Slide4() {
           />
           <LegendItem line={<BadgeNuevo>{lineaDelTiempo.etiquetaNuevo}</BadgeNuevo>} text={lineaDelTiempo.leyenda.nuevo.replace(/^Nuevo:\s*/, '')} />
           <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
-            <span className="chip-canal">{lineaDelTiempo.leyenda.canalEjemplo}</span>
+            <CanalPill canales={[lineaDelTiempo.leyenda.canalEjemplo]} />
             <span>{lineaDelTiempo.leyenda.canal}</span>
             <span style={{ color: 'var(--gris)' }}>{lineaDelTiempo.leyenda.apoyo}</span>
           </span>
         </Item>
       </Stagger>
     </div>
+  );
+}
+
+/** Píldora única de canales: «Correo + WhatsApp»; el tramo de Cypher va sombreado en menta. */
+function CanalPill({ canales }: { canales: string[] }) {
+  const esPortal = (c: string) => c.toLowerCase().startsWith('cypher');
+  const soloPortal = canales.every(esPortal);
+  return (
+    <span className={`pill-canal${soloPortal ? ' solo-portal' : ''}`}>
+      {canales.map((c, i) => (
+        <Fragment key={c}>
+          {i > 0 && <span>{'\u00a0+\u00a0'}</span>}
+          <span className={esPortal(c) ? 'seg-portal' : undefined}>{c}</span>
+        </Fragment>
+      ))}
+    </span>
   );
 }
 
