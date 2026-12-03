@@ -9,7 +9,7 @@
  */
 
 /** Fecha límite de validación. Mientras esté vacía se muestra «[fecha]» resaltada en violeta. */
-export const FECHA_VALIDACION = '';
+export const FECHA_VALIDACION = '9 de diciembre';
 
 export const marca = {
   pieIzquierda: 'TEC360 · Experiencia de Aprendedores',
@@ -141,6 +141,13 @@ export interface Momento {
   nuevo?: boolean;
   /** Decisión de la slide 3 de la que proviene (sirve para validar la consistencia). */
   decision: DecisionId;
+  /** Por dónde se envía: canales principales (chips) y canal de apoyo (texto gris). */
+  canales: Canales;
+}
+
+export interface Canales {
+  principal: string[];
+  apoyo?: { canal: string; nota?: string };
 }
 
 export interface Columna {
@@ -163,12 +170,13 @@ export const lineaDelTiempo = {
       conteo: '2',
       grupo: 'propuesta',
       momentos: [
-        { nombre: 'Kit de bienvenida', disparador: '7 días antes del inicio', tipo: 'P', decision: 'fusionar' },
+        { nombre: 'Kit de bienvenida', disparador: '7 días antes del inicio', tipo: 'P', decision: 'fusionar', canales: { principal: ['Correo', 'Invitación'], apoyo: { canal: 'WhatsApp' } } },
         {
           nombre: 'Recordatorio con acceso directo',
-          disparador: '48 h antes · WhatsApp + correo corto',
+          disparador: '48 h antes del inicio',
           tipo: 'P',
           decision: 'redisenar',
+          canales: { principal: ['WhatsApp'], apoyo: { canal: 'Correo', nota: 'solo si no tiene WhatsApp' } },
         },
       ],
     },
@@ -182,25 +190,29 @@ export const lineaDelTiempo = {
           disparador: 'al registrar calificaciones del módulo 1',
           tipo: 'P',
           decision: 'automatizar',
+          canales: { principal: ['Correo', 'Cypher'], apoyo: { canal: 'WhatsApp', nota: 'opt-in' } },
         },
-        { nombre: 'Encuesta de módulo', disparador: 'al cerrar cada módulo', tipo: 'P', decision: 'mantener' },
+        { nombre: 'Encuesta de módulo', disparador: 'al cerrar cada módulo', tipo: 'P', decision: 'mantener', canales: { principal: ['Correo'] } },
         {
           nombre: 'Recordatorio de encuesta',
           disparador: '6 h antes del cierre, solo a quien falta',
           tipo: 'E',
           decision: 'automatizar',
+          canales: { principal: ['WhatsApp'], apoyo: { canal: 'Correo', nota: 'solo si no tiene WhatsApp' } },
         },
         {
           nombre: 'Alerta temprana de avance',
           disparador: '1.ª inasistencia o entrega pendiente',
           tipo: 'E',
           decision: 'redisenar',
+          canales: { principal: ['Correo', 'Cypher'], apoyo: { canal: 'WhatsApp', nota: 'opt-in' } },
         },
         {
           nombre: 'Un solo correo de reposición',
           disparador: 'al confirmar alta en reposición',
           tipo: 'E',
           decision: 'fusionar',
+          canales: { principal: ['Correo', 'Invitación'], apoyo: { canal: 'WhatsApp' } },
         },
       ],
     },
@@ -214,8 +226,9 @@ export const lineaDelTiempo = {
           disparador: 'al terminar la última sesión',
           tipo: 'P',
           decision: 'fusionar',
+          canales: { principal: ['Correo', 'Invitación'], apoyo: { canal: 'WhatsApp' } },
         },
-        { nombre: 'Estatus final y opciones', disparador: 'si no acredita', tipo: 'E', decision: 'mantener' },
+        { nombre: 'Estatus final y opciones', disparador: 'si no acredita', tipo: 'E', decision: 'mantener', canales: { principal: ['Correo'] } },
       ],
     },
     {
@@ -228,6 +241,7 @@ export const lineaDelTiempo = {
           tipo: 'P',
           nuevo: true,
           decision: 'crear',
+          canales: { principal: ['Correo', 'Comunidad'], apoyo: { canal: 'WhatsApp', nota: 'opt-in' } },
         },
         {
           nombre: 'Tu siguiente paso',
@@ -235,6 +249,7 @@ export const lineaDelTiempo = {
           tipo: 'P',
           nuevo: true,
           decision: 'crear',
+          canales: { principal: ['Correo'] },
         },
       ],
     },
@@ -243,6 +258,9 @@ export const lineaDelTiempo = {
     principal: 'Línea continua: principal, la reciben todos',
     excepcion: 'Línea punteada: excepción, solo si ocurre',
     nuevo: 'Nuevo: momento que hoy no existe',
+    canalEjemplo: 'Correo',
+    canal: 'canal principal',
+    apoyo: '+ canal de apoyo',
   },
   etiquetaNuevo: 'Nuevo',
   notas:
@@ -276,16 +294,9 @@ export const journey = {
     { nombre: 'Continuidad', equipos: 'Vivencia', vivencia: { valor: 2, texto: 'nuevos' } },
   ] as Etapa[],
   subtitulo: 'Lo que necesitamos de Vivencia',
+  /** Se numeran en orden (01, 02…). */
   acuerdos: [
-    {
-      titulo: 'Validar las fichas',
-      texto: 'Revisar en «VERSIÓN PULIDA» tus 11 momentos y marcar lo que no sea viable.',
-    },
     { titulo: 'Confirmar dueños', texto: 'Un responsable por cada envío, sin correos huérfanos.' },
-    {
-      titulo: 'Priorizar',
-      texto: 'Definir con qué cambios arrancamos y cuáles necesitan apoyo de plataforma.',
-    },
     {
       titulo: 'Fecha de validación',
       /** «{fecha}» se reemplaza por FECHA_VALIDACION (o «[fecha]» si está vacía). */

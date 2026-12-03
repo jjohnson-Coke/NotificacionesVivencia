@@ -82,3 +82,9 @@ describe('As Is', () => {
     expect(t2.texto).toContain(`(${manuales} correos)`);
   });
 });
+
+describe('Canales (slide 4)', () => {
+  it('cada momento dice por dónde se envía', () => {
+    for (const m of momentos) expect(m.canales.principal.length).toBeGreaterThan(0);
+  });
+});

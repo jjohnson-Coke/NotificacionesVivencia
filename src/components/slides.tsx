@@ -225,7 +225,7 @@ export function Slide3() {
           <div style={{ fontSize: 24, fontWeight: 700, lineHeight: 1.3, paddingBottom: 46 }}>{r.titulo}</div>
           <div>
             {/* Llave sobre 2 de los 7 principales */}
-            <div style={{ position: 'relative', height: 58 }}>
+            <div style={{ position: 'relative', height: 50 }}>
               <div
                 style={{
                   position: 'absolute',
@@ -293,9 +293,9 @@ function MomentRow({ m, delay }: { m: Momento; delay: number }) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 0.35, delay: delay + 0.1 }}
-        style={{ padding: '4px 0 6px' }}
+        style={{ padding: '2px 0 4px' }}
       >
-        <div style={{ fontSize: 23, fontWeight: principal ? 700 : 400, lineHeight: 1.28 }}>
+        <div style={{ fontSize: 22, fontWeight: principal ? 700 : 400, lineHeight: 1.25 }}>
           {m.nombre}
           {m.nuevo && (
             <>
@@ -304,7 +304,20 @@ function MomentRow({ m, delay }: { m: Momento; delay: number }) {
             </>
           )}
         </div>
-        <div style={{ fontSize: 20, color: 'var(--gris)', lineHeight: 1.35, marginTop: 4 }}>{fmt(m.disparador)}</div>
+        <div style={{ fontSize: 19, color: 'var(--gris)', lineHeight: 1.35, marginTop: 3 }}>{fmt(m.disparador)}</div>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: '6px 8px', marginTop: 6 }}>
+          {m.canales.principal.map((c) => (
+            <span key={c} className="chip-canal">
+              {c}
+            </span>
+          ))}
+          {m.canales.apoyo && (
+            <span style={{ fontSize: 18, color: 'var(--gris)' }}>
+              + {m.canales.apoyo.canal}
+              {m.canales.apoyo.nota ? ` (${m.canales.apoyo.nota})` : ''}
+            </span>
+          )}
+        </div>
       </motion.div>
     </div>
   );
@@ -313,7 +326,7 @@ function MomentRow({ m, delay }: { m: Momento; delay: number }) {
 export function Slide4() {
   const cols = lineaDelTiempo.columnas;
   const groupCount = cols.filter((c) => c.grupo === 'propuesta').length;
-  const template = cols.map((c) => (c.momentos.length > 3 ? '1.2fr' : '1fr')).join(' ');
+  const template = cols.map((c) => (c.momentos.length > 3 ? '1.45fr' : '1fr')).join(' ');
   let order = 0;
   return (
     <div className="slide light">
@@ -321,9 +334,9 @@ export function Slide4() {
       <Stagger className="slide-inner">
         <Header etiqueta={lineaDelTiempo.etiqueta} titulo={lineaDelTiempo.titulo} />
 
-        <div style={{ display: 'grid', gridTemplateColumns: template, columnGap: 40, marginTop: 30, flex: 1, minHeight: 0, gridTemplateRows: 'auto auto 1fr' }}>
+        <div style={{ display: 'grid', gridTemplateColumns: template, columnGap: 36, marginTop: 16, flex: 1, minHeight: 0, gridTemplateRows: 'auto auto 1fr' }}>
           {/* Llave «Vivencia de propuesta de valor» */}
-          <Item style={{ gridColumn: `1 / span ${groupCount}`, position: 'relative', height: 58 }}>
+          <Item style={{ gridColumn: `1 / span ${groupCount}`, position: 'relative', height: 50 }}>
             <div style={{ fontSize: 21, fontWeight: 700, color: 'var(--navy)', textAlign: 'center', letterSpacing: '0.01em' }}>
               {lineaDelTiempo.grupoPropuesta}
             </div>
@@ -335,14 +348,14 @@ export function Slide4() {
           <div style={{ gridColumn: `${groupCount + 1} / -1` }} />
 
           {cols.map((c, ci) => (
-            <Item key={`h${ci}`} style={{ gridRow: 2, padding: '18px 0 16px', borderBottom: '2px solid var(--borde)', marginBottom: 20 }}>
-              <div style={{ fontSize: 27, fontWeight: 800 }}>{c.tramo}</div>
+            <Item key={`h${ci}`} style={{ gridRow: 2, padding: '12px 0 12px', borderBottom: '2px solid var(--borde)', marginBottom: 16 }}>
+              <div style={{ fontSize: 26, fontWeight: 800 }}>{c.tramo}</div>
               <div style={{ fontSize: 20, fontWeight: 600, color: 'var(--gris)', marginTop: 4 }}>Vivencia · {c.conteo}</div>
             </Item>
           ))}
 
           {cols.map((c, ci) => (
-            <div key={`c${ci}`} style={{ gridRow: 3, display: 'flex', flexDirection: 'column', gap: 18 }}>
+            <div key={`c${ci}`} style={{ gridRow: 3, display: 'flex', flexDirection: 'column', gap: 12 }}>
               {c.momentos.map((m, mi) => {
                 const delay = 0.45 + order++ * 0.11;
                 return <MomentRow key={mi} m={m} delay={delay} />;
@@ -351,13 +364,18 @@ export function Slide4() {
           ))}
         </div>
 
-        <Item style={{ display: 'flex', gap: 44, fontSize: 19, color: 'var(--navy)', alignItems: 'center', paddingTop: 18, borderTop: '1.5px solid var(--borde)' }}>
+        <Item style={{ display: 'flex', justifyContent: 'space-between', gap: 24, fontSize: 18, color: 'var(--navy)', alignItems: 'center', whiteSpace: 'nowrap', paddingTop: 16, borderTop: '1.5px solid var(--borde)' }}>
           <LegendItem line={<span style={{ width: 34, height: LINE_W, borderRadius: 3, background: 'var(--cian)' }} />} text={lineaDelTiempo.leyenda.principal} />
           <LegendItem
             line={<span style={{ width: 34, height: LINE_W, background: 'repeating-linear-gradient(90deg, var(--violeta) 0 8px, transparent 8px 13px)' }} />}
             text={lineaDelTiempo.leyenda.excepcion}
           />
           <LegendItem line={<BadgeNuevo>{lineaDelTiempo.etiquetaNuevo}</BadgeNuevo>} text={lineaDelTiempo.leyenda.nuevo.replace(/^Nuevo:\s*/, '')} />
+          <span style={{ display: 'inline-flex', alignItems: 'center', gap: 10 }}>
+            <span className="chip-canal">{lineaDelTiempo.leyenda.canalEjemplo}</span>
+            <span>{lineaDelTiempo.leyenda.canal}</span>
+            <span style={{ color: 'var(--gris)' }}>{lineaDelTiempo.leyenda.apoyo}</span>
+          </span>
         </Item>
       </Stagger>
     </div>
@@ -434,7 +452,7 @@ export function Slide5() {
         </div>
 
         <Item style={{ fontSize: 30, fontWeight: 800, marginTop: 56 }}>{journey.subtitulo}</Item>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 24, marginTop: 22 }}>
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${journey.acuerdos.length}, 1fr)`, gap: 24, marginTop: 22 }}>
           {journey.acuerdos.map((a, i) => (
             <Item key={i} className="card" style={{ padding: '26px 28px 28px', position: 'relative', overflow: 'hidden' }}>
               <div style={{ position: 'absolute', top: 0, left: 0, right: 0, height: 5, background: 'var(--grad-cv)' }} />
